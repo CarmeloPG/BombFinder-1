@@ -71,15 +71,15 @@ public abstract class PlayScreen : GameScreen {
     [SerializeField]
     [Tooltip("The prefab of the bombs.")]
     private Bomb bombPrefab;
+    [Tooltip("The time interval, in seconds, between interstitial ads.")]
+    [SerializeField]
+    private float timeBetweenInterstials = 900f;
     [Tooltip("Each play, it will select one random theme.")]
     [SerializeField]
     private TileTheme[] tileThemes;
     [Tooltip("The posible skyboxes in the scene.")]
     [SerializeField]
     private Material[] skyboxes;
-    [Tooltip("The time interval, in seconds, between interstitial ads.")]
-    [SerializeField]
-    private float timeBetweenInterstials = 900f;
 
     [Header("GUI options")]
     [SerializeField]
@@ -329,7 +329,7 @@ public abstract class PlayScreen : GameScreen {
 
         inputObserver.IsEnabled = false;
 
-        audioManger.StopMusic();
+        //audioManger.StopMusic();
 
         levelReport.levelSuccess = levelSuccess;
         levelReport.timeReward = -1;
@@ -355,14 +355,14 @@ public abstract class PlayScreen : GameScreen {
         }
 
         if (Time.time - gameManager.LastInterstitialTime >= timeBetweenInterstials) {
-            adsManager.OnCloseInterstitial += ContinueAfterInterstitial;
-
+            //adsManager.OnCloseInterstitial += ContinueAfterInterstitial;
+            timeBetweenInterstials = Time.time;
             adsManager.ShowInterstitial();
         }
-        else {
+        //else {
             endlevelInfoBox.ShowInfo(levelReport);
             OnShowEndLevelInfo.Invoke();
-        }
+        //}
     }
 
     /// <summary>
@@ -499,6 +499,8 @@ public abstract class PlayScreen : GameScreen {
                 Pause = true;
 
                 CheckCountry();
+
+                audioManger.StopMusic();
                 //StartCoroutine(ExposeAllTiles());
             }
         }
@@ -516,7 +518,7 @@ public abstract class PlayScreen : GameScreen {
     public void ExplodeBomb(Bomb bomb) {
         bomb.TurnOffBomb(2.4f);
 
-        Handheld.Vibrate();
+        audioManger.StopMusic();
 
         Invoke(nameof(StunPlayer), .5f);
         Invoke(nameof(CheckContinues), 2.5f);
@@ -579,7 +581,7 @@ public abstract class PlayScreen : GameScreen {
             inputObserver.OnPauseKeyUp.RemoveAllListeners();
         }
     }
-    #endregion
+#endregion
 
     #region Protected methods
     /// <summary>
@@ -617,7 +619,7 @@ public abstract class PlayScreen : GameScreen {
         player.Stun(true);
     }
 
-    /// <summary>
+    /*// <summary>
     /// Continues the game after the interstitial ad is closed.
     /// </summary>
     private void ContinueAfterInterstitial() {
@@ -627,9 +629,8 @@ public abstract class PlayScreen : GameScreen {
 
         endlevelInfoBox.ShowInfo(levelReport);
         OnShowEndLevelInfo.Invoke();
-    }
-
-    #endregion
+    }*/
+#endregion
 
     #region Coroutines
     /// <summary>

@@ -234,8 +234,14 @@ public class ArcadeScreen : PlayScreen {
                     maxSpawnEnemiesPeriod - ((currentLevel - spawnEnemiesLevel) * deltaSpawnEnemiesPeriod), 
                     minSpawnEnemiesPeriod);
 
+        time = -1;        
+
         while (!pause) {
+            time++;
+
             CheckPlayerPosition();
+            
+            timeDisplay.ShowTime(time);
 
             if (currentLevel >= spawnEnemiesLevel) {
                 elapsedTime++;

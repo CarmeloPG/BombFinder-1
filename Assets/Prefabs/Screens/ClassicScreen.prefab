@@ -803,11 +803,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   screenName: ClassicScreen
   audioManger: {fileID: 0}
+  gameManager: {fileID: 0}
   inputObserver: {fileID: 0}
   virtualControls: {fileID: 7572077751647610530}
   levelSuccessReward: 150
   mainCamera: {fileID: 6769603864796193413}
-  playerCamera: {fileID: 8147646460731928968}
+  playerCamera: {fileID: 5682700529801879916}
   airCamera: {fileID: 5888720461638967096}
   playerCameraPosition: {x: 0, y: 2, z: -3}
   playerCameraRotation: {x: 30, y: 0, z: 0}
@@ -835,6 +836,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: b5a27fa4b11bfb24cbc6daff3802c229, type: 2}
   - {fileID: 2100000, guid: 7b0f2096b49ccfb4f8b47c8084d650fa, type: 2}
   - {fileID: 2100000, guid: 44d0573bf6d91e447b62f3aff840f2ae, type: 2}
+  timeBetweenInterstials: 900
   continueWindow: {fileID: 7481770523238143163}
   pauseWindow: {fileID: 4403339706023113665}
   startlevelInfoBox: {fileID: 8387179342245181266}
@@ -1041,6 +1043,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36c7e8d2cfc22904fb6bc1734507cb2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5682700529801879916 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7164015556484580158, guid: fa3b289d352d22c48a20e94d9287fdbd,
+    type: 3}
+  m_PrefabInstance: {fileID: 3294013928314577490}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5760e07a80711744bb1a69acda2f0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!20 &5888720461638967096 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 8939152920779275626, guid: fa3b289d352d22c48a20e94d9287fdbd,
@@ -1101,12 +1115,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3d7ddaa830890748aff49e22f134f27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!20 &8147646460731928968 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 6675726073638163418, guid: fa3b289d352d22c48a20e94d9287fdbd,
-    type: 3}
-  m_PrefabInstance: {fileID: 3294013928314577490}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8331307643027607724 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6784796113376998142, guid: fa3b289d352d22c48a20e94d9287fdbd,

@@ -44,6 +44,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -173,6 +174,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -302,8 +304,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -431,8 +434,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -560,6 +564,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -689,8 +694,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -818,6 +824,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -947,8 +954,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1076,8 +1084,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1205,6 +1214,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3758285337767659682, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -1403,6 +1413,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 6811212532655167364, guid: e2c78408cdf081f49a54d0de1b9aca04,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1

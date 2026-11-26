@@ -26,6 +26,9 @@ public class ChallengeScreen : PlayScreen {
     #endregion
 
     #region Serialize fields
+    [Header("<u>Challenge settings</u>")]
+    [SerializeField]
+    private TimeDisplay timeCounter;
     [Header("Posible times")]
     [SerializeField]
     private int shortTime = 180;
@@ -208,13 +211,17 @@ public class ChallengeScreen : PlayScreen {
     /// </summary>
     /// <returns></returns>
     protected override IEnumerator Play() {
+        int elapsedTime = 0;
+
         do {
             if (!pause) {
                CheckPlayerPosition();
 
                 timeDisplay.ShowTime(time);
+                timeCounter.ShowTime(elapsedTime);
 
                 time--;
+                elapsedTime++;
 
                 if (time == hurryUpTime) {
                     audioManager.StopMusic();

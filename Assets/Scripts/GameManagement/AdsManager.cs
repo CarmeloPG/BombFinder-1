@@ -1,5 +1,4 @@
 using GoogleMobileAds.Api;
-using GoogleMobileAds.Common;
 using System;
 using UnityEngine;
 
@@ -35,9 +34,9 @@ public class AdsManager : Singleton<AdsManager> {
 
     #region Events
     //It is fired when the player earns a reward after watching a rewarded ad.
-    public event Action OnEarnReward = delegate { };
+    public event Action OnEarnReward;// = delegate { };
     //It is fired when the interstitial ad is closed.
-    public event Action OnCloseInterstitial = delegate { };
+    public event Action OnCloseInterstitial;// = delegate { };
     #endregion
 
     #region Monobehaviour methods
@@ -96,6 +95,9 @@ public class AdsManager : Singleton<AdsManager> {
         }
     }
 
+    /// <summary>
+    /// Show the interstitial ad.
+    /// </summary>
     public void ShowInterstitial() {
         if (interstitial != null && interstitial.CanShowAd()) {
             interstitial.Show();
@@ -103,6 +105,13 @@ public class AdsManager : Singleton<AdsManager> {
 #if UNITY_EDITOR
             Time.timeScale = 1f;
 #endif
+        }
+        else {
+            if (isAdsEnabled) {
+                RequestInterstitial();
+            }
+
+            OnCloseInterstitial?.Invoke();
         }
     }
 
@@ -118,11 +127,11 @@ public class AdsManager : Singleton<AdsManager> {
             });
         }
         else {
-            if (rewardedAd == null && isAdsEnabled) {
+            if (isAdsEnabled) {
                 RequestRewardedAd();
             }
 
-            OnEarnReward.Invoke();
+            OnEarnReward?.Invoke();
         }
     }
     #endregion
@@ -163,7 +172,7 @@ public class AdsManager : Singleton<AdsManager> {
         
         interstitial.Destroy();
         
-        OnCloseInterstitial.Invoke();
+        OnCloseInterstitial?.Invoke();
 
         if (isAdsEnabled) {
             RequestInterstitial();
@@ -192,7 +201,7 @@ public class AdsManager : Singleton<AdsManager> {
         rewardedAd.OnAdFullScreenContentClosed -= EarnReward;
         rewardedAd.Destroy();
 
-        OnEarnReward.Invoke();
+        OnEarnReward?.Invoke();
 
         if (isAdsEnabled) {
             RequestRewardedAd();

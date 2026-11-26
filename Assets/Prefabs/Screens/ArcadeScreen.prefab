@@ -3412,11 +3412,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7322128656478370337, guid: fa3b289d352d22c48a20e94d9287fdbd,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7322128658259252383, guid: fa3b289d352d22c48a20e94d9287fdbd,
         type: 3}
       propertyPath: m_Color.b

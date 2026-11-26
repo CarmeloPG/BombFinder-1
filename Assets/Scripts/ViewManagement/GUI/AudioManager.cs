@@ -115,16 +115,22 @@ public class AudioManager : Singleton<AudioManager> {
     }
 
     public void StopMusic() {
-		musicSource.Stop();
+        if (musicSource.isPlaying) {
+            musicSource.Stop();
+        }
 	}
 
 	public void StopAllEffects() {
         foreach (var effectSource in effectsSource) {
-            effectSource.Stop();
+            if (effectSource.isPlaying) {
+                effectSource.Stop();
+            }
         }
 
         foreach (var effectSource in effects3DSource) {
-            effectSource.Stop();
+            if (effectSource.isPlaying) {
+                effectSource.Stop();
+            }
         }
     }
 

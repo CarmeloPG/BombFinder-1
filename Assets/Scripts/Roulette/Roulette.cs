@@ -74,6 +74,9 @@ public class Roulette : MonoBehaviour {
     #endregion
 
     #region Public methods
+    /// <summary>
+    /// Views a video to spin the roulette.
+    /// </summary>
     public void ViewVideo() {
         if (IsReady()) {
             adsManager.OnEarnReward += SpinRoulete;
@@ -81,24 +84,26 @@ public class Roulette : MonoBehaviour {
             adsManager.ShowRewardedAd();
         }
     }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public void SpinRoulete() {
-        adsManager.OnEarnReward -= SpinRoulete;
-
-        pivot.AddTorque(Random.Range(minSpinForce, maxSpinForce));
-        audioManager.PlayEffect(spinSound);
-
-        StartCoroutine(CheckResult());
-    }
     #endregion
 
     #region Protected methods
     #endregion
 
-    #region Private 
+    #region Private
+    /// <summary>
+    /// Spins the roulette.
+    /// </summary>
+    public void SpinRoulete() {
+        adsManager.OnEarnReward -= SpinRoulete;
+
+        pivot.AddTorque(Random.Range(minSpinForce, maxSpinForce));
+
+        audioManager.StopMusic();
+        audioManager.PlayMusic(spinSound);
+
+        StartCoroutine(CheckResult());
+    }
+
     /// <summary>
     /// Check if the roulette is stopped. 
     /// If it is, set the angular velocity to 0. 
@@ -125,6 +130,10 @@ public class Roulette : MonoBehaviour {
     #endregion
 
     #region Coroutines
+    /// <summary>
+    /// Checks the result of the roulette spin.
+    /// </summary>
+    /// <returns>The coroutine enumerator.</returns>
     private IEnumerator CheckResult() {
         RouletteItem winnerItem;
         string rewardText =
@@ -151,6 +160,7 @@ public class Roulette : MonoBehaviour {
 
         rewardMessage.text = $"{rewardText} X {winnerItem.Reward}";
 
+        audioManager.StopMusic();
         audioManager.StopAllEffects();
         audioManager.PlayEffect(winSound);
 

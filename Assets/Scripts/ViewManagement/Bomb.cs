@@ -57,7 +57,7 @@ public class Bomb : MonoBehaviour {
             bombAnimator.gameObject.SetActive(true);
         }
 
-        Invoke(nameof(GenerateImpulse), .6f);
+        Invoke(nameof(Explode), .6f);
 		bombAnimator.SetTrigger(explosion_key);
 		
 		
@@ -92,10 +92,12 @@ public class Bomb : MonoBehaviour {
     }
 
     /// <summary>
-    /// It generates an impulse on cinemachine.
+    /// 
     /// </summary>
-    private void GenerateImpulse() {
+    private void Explode() {
         impulseSource.GenerateImpulse();
+
+        Handheld.Vibrate();
     }
 	#endregion
 
